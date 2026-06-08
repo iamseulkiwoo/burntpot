@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>탄 냄비 출퇴근 기록기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="light-mode">
+        
+        <!-- 상단: 디지털 디톡스 메시지 -->
+        <header class="message-area">
+            <p id="detox-message">탄 냄비 출퇴근 기록기 찰칵. 오늘 태울 것은 이 냄비 하나로 충분합니다.</p>
+        </header>
+
+        <!-- 중앙: 타임카드와 오지 인형 -->
+        <main class="machine-container">
+            <div class="time-card">
+                <div class="card-header">TIME CARD</div>
+                <div id="stamp-log"></div>
+            </div>
+            
+            <!-- 오지 캐릭터 영역 (스톱모션 프레임 대용 일러스트) -->
+            <div class="augie-wrapper">
+                <div id="augie-doll" class="wakeup"></div>
+            </div>
+        </main>
+
+        <!-- 하단: 거대한 단일 펀치 버튼 -->
+        <footer>
+            <button id="punch-button" onclick="triggerPunch()">PUNCH</button>
+        </footer>
+
+    </div>
+
+    <!-- 효과음 오디오 소스 (무료 오픈소스 사운드 주소) -->
+    <audio id="snd-punch-in" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav"></audio>
+    <audio id="snd-punch-out" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-84.wav"></audio>
+
+    <script src="app.js"></script>
+</body>
+</html>

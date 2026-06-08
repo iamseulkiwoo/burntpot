@@ -1,0 +1,137 @@
+/* 전반적인 빈티지 아날로그 톤앤매너 정의 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Courier New', Courier, monospace; /* 타자기 느낌 */
+    user-select: none;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* 스크롤 차단 (디지털 디톡스) */
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 20px;
+    transition: background-color 0.8s ease, color 0.8s ease;
+}
+
+/* ☀️ 출근: 라이트 모드 (따뜻한 양은냄비 노란색과 크림색) */
+.light-mode {
+    background-color: #fdfbf7;
+    color: #4a3f35;
+}
+
+/* 🌙 퇴근: 다크 모드 (완전한 암전 직전의 짙은 숯회색) */
+.dark-mode {
+    background-color: #1a1919;
+    color: #9e948a;
+}
+
+/* 메시지 영역 */
+.message-area {
+    text-align: center;
+    max-width: 400px;
+    height: 60px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    font-weight: bold;
+}
+
+/* 중앙 아날로그 타임카드 기계 */
+.machine-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.time-card {
+    width: 200px;
+    height: 140px;
+    background: #fffdf9;
+    border: 2px dashed #b5a494;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.dark-mode .time-card {
+    background: #2a2929;
+    border-color: #4a4540;
+}
+
+.card-header {
+    font-size: 0.75rem;
+    text-align: center;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #e2dacb;
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+    color: #b5a494;
+}
+
+#stamp-log {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* 오지 인형 영역 (스톱모션 느낌을 주기 위한 투박한 회전 효과) */
+.augie-wrapper {
+    width: 150px;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#augie-doll {
+    width: 120px;
+    height: 120px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: transform 0.1s steps(2); /* 스톱모션 전용 계단식 애니메이션 */
+}
+
+/* 여기에 아까 확정한 오지 캐릭터(image_6.png 참고 베이스) 배치 */
+.wakeup {
+    background-image: url('https://i.ibb.co/bRcBywF1/augie-wakeup.png');
+    transform: rotate(2deg);
+}
+
+.sleeping {
+    background-image: url('https://i.ibb.co/v6Yp8T4j/augie-sleep.png');
+    transform: rotate(-3deg) scaleY(0.95);
+}
+
+/* 하단 펀치 버튼 */
+#punch-button {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: none;
+    background: #d45b45; /* 묵직한 빨간 수동 레버 색상 */
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #a63f2e, 0 10px 20px rgba(0,0,0,0.15);
+    transition: all 0.1s ease;
+}
+
+#punch-button:active {
+    transform: translateY(6px);
+    box-shadow: 0 0 0 #a63f2e, 0 4px 10px rgba(0,0,0,0.1);
+}
