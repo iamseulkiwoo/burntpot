@@ -1,16 +1,18 @@
-/* 전반적인 빈티지 아날로그 톤앤매너 정의 */
+/* @import 구문이나 외부 폰트 없이 웹 안전 폰트로 빈티지 질감 구현 */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Courier New', Courier, monospace; /* 타자기 느낌 */
+    font-family: 'Courier New', Courier, monospace;
     user-select: none;
+    -webkit-font-smoothing: antialiased;
 }
 
 body, html {
     width: 100%;
     height: 100%;
-    overflow: hidden; /* 스크롤 차단 (디지털 디톡스) */
+    overflow: hidden;
+    background-color: #111;
 }
 
 #app {
@@ -20,118 +22,330 @@ body, html {
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    padding: 40px 20px;
-    transition: background-color 0.8s ease, color 0.8s ease;
+    padding: 5vh 20px;
+    transition: background-color 0.6s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* ☀️ 출근: 라이트 모드 (따뜻한 양은냄비 노란색과 크림색) */
+/* ☀️ 라이트 모드: 아날로그 웜 크림 & 탠 진흙톤 */
 .light-mode {
-    background-color: #fdfbf7;
-    color: #4a3f35;
+    background-color: #f4f0ea;
+    color: #3d352e;
 }
 
-/* 🌙 퇴근: 다크 모드 (완전한 암전 직전의 짙은 숯회색) */
+/* 🌙 다크 모드: 묵직한 흑연색 */
 .dark-mode {
-    background-color: #1a1919;
-    color: #9e948a;
+    background-color: #1e1d1c;
+    color: #a39990;
 }
 
-/* 메시지 영역 */
+/* 상단 타이포그래피 */
 .message-area {
     text-align: center;
-    max-width: 400px;
-    height: 60px;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    font-weight: bold;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    letter-spacing: -0.5px;
+    height: 80px;
 }
 
-/* 중앙 아날로그 타임카드 기계 */
-.machine-container {
+.brand-title {
+    font-size: 1.1rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #b85c48;
+}
+.dark-mode .brand-title {
+    color: #d97864;
+}
+
+/* 중앙 메인 워크스페이스 */
+.workspace {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 30px;
+    justify-content: center;
+    gap: 4vh;
+    flex: 1;
+    width: 100%;
 }
 
-.time-card {
-    width: 200px;
-    height: 140px;
-    background: #fffdf9;
-    border: 2px dashed #b5a494;
-    border-radius: 4px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-    padding: 10px;
+/* 타임카드 기계 & 카드 디자인 패키지 */
+.time-card-machine {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    position: relative;
 }
 
+.machine-slot {
+    width: 210px;
+    height: 12px;
+    background: #3d352e;
+    border-radius: 3px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+    z-index: 2;
+}
+.dark-mode .machine-slot { background: #111; }
+
+.time-card {
+    width: 190px;
+    height: 130px;
+    background: #fffdfa;
+    border: 1px solid #d1c7bd;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    padding: 12px;
+    position: relative;
+    top: -2px;
+    box-shadow: 0 6px 16px rgba(61,53,46,0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, background-color 0.6s;
+}
 .dark-mode .time-card {
-    background: #2a2929;
-    border-color: #4a4540;
+    background: #292726;
+    border-color: #423e3a;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.3);
 }
 
 .card-header {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
+    font-weight: bold;
     text-align: center;
-    letter-spacing: 2px;
-    border-bottom: 1px solid #e2dacb;
-    padding-bottom: 5px;
-    margin-bottom: 8px;
-    color: #b5a494;
+    color: #aba095;
+    letter-spacing: 1.5px;
+    border-bottom: 2px dashed #f0e9e1;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
 }
+.dark-mode .card-header { border-color: #383533; }
+
+.card-grid {
+    position: absolute;
+    width: 87%;
+    height: 60px;
+    top: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0.4;
+    pointer-events: none;
+}
+.grid-line {
+    width: 100%;
+    height: 1px;
+    background: #e3ded7;
+}
+.dark-mode .grid-line { background: #3d3a38; }
 
 #stamp-log {
-    font-size: 0.85rem;
-    line-height: 1.6;
+    font-size: 0.75rem;
+    font-weight: bold;
+    line-height: 1.7;
     text-align: center;
+    z-index: 1;
 }
 
-/* 오지 인형 영역 (스톱모션 느낌을 주기 위한 투박한 회전 효과) */
-.augie-wrapper {
-    width: 150px;
-    height: 150px;
+/* ==========================================================================
+   CSS로 정밀 렌더링한 플러피 인형 오지(Augie) 디자인 
+   ========================================================================== */
+.augie-container {
+    height: 160px;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 }
 
 #augie-doll {
-    width: 120px;
+    position: relative;
+    width: 130px;
     height: 120px;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-    transition: transform 0.1s steps(2); /* 스톱모션 전용 계단식 애니메이션 */
 }
 
-/* 여기에 아까 확정한 오지 캐릭터(image_6.png 참고 베이스) 배치 */
-.wakeup {
-    background-image: url('https://i.ibb.co/bRcBywF1/augie-wakeup.png');
-    transform: rotate(2deg);
-}
-
-.sleeping {
-    background-image: url('https://i.ibb.co/v6Yp8T4j/augie-sleep.png');
-    transform: rotate(-3deg) scaleY(0.95);
-}
-
-/* 하단 펀치 버튼 */
-#punch-button {
-    width: 140px;
-    height: 140px;
+/* 냄비 손잡이 */
+.pot-handle {
+    position: absolute;
+    width: 20px;
+    height: 24px;
+    border: 4px solid #d9c4b0;
     border-radius: 50%;
-    border: none;
-    background: #d45b45; /* 묵직한 빨간 수동 레버 색상 */
-    color: white;
-    font-size: 1.2rem;
+    top: 55px;
+}
+.pot-handle.left { left: -14px; transform: rotate(-15deg); }
+.pot-handle.right { right: -14px; transform: rotate(15deg); }
+.dark-mode .pot-handle { border-color: #5c544c; }
+
+/* 냄비 뚜껑 */
+.pot-lid {
+    position: absolute;
+    width: 116px;
+    height: 20px;
+    background: #eed8bf;
+    border-radius: 12px 12px 4px 4px;
+    top: 24px;
+    left: 7px;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.05);
+    z-index: 2;
+    transition: transform 0.1s ease, background-color 0.6s;
+}
+.lid-knob {
+    position: absolute;
+    width: 24px;
+    height: 14px;
+    background: #d6be9f;
+    border-radius: 6px 6px 0 0;
+    top: -14px;
+    left: 46px;
+}
+.dark-mode .pot-lid { background: #524b43; }
+.dark-mode .lid-knob { background: #423c36; }
+
+/* 복슬복슬 냄비 바디 질감 (이중 그림자로 털인형 쉐이딩 구현) */
+.pot-body {
+    position: absolute;
+    width: 130px;
+    height: 95px;
+    background: #f7ddb2; /* 빈티지 양은 노란색 */
+    border-radius: 10px 10px 45px 45px;
+    top: 40px;
+    overflow: hidden;
+    box-shadow: 
+        inset 0 8px 12px rgba(255,255,255,0.4),
+        inset 0 -12px 20px rgba(0,0,0,0.1),
+        0 8px 20px rgba(61,53,46,0.1);
+    transition: background-color 0.6s;
+}
+.dark-mode .pot-body {
+    background: #6e614e;
+    box-shadow: 
+        inset 0 -12px 20px rgba(0,0,0,0.4),
+        0 8px 25px rgba(0,0,0,0.4);
+}
+
+/* 대역을 달성한 그을음 영역 (image_6.png의 그을음 이식) */
+.burnt-zone {
+    position: absolute;
+    width: 140px;
+    height: 90px;
+    background: #3a3530; /* 탄 자국 */
+    border-radius: 40% 50% 40% 40%;
+    bottom: -20px;
+    left: -5px;
+    box-shadow: inset 0 5px 15px rgba(0,0,0,0.3);
+    transition: transform 0.5s ease, background-color 0.6s;
+}
+.dark-mode .burnt-zone {
+    background: #211f1e;
+    transform: scale(1.15) translateY(-5px); /* 밤에는 탄 영역이 온몸을 지배함 */
+}
+
+/* 오지의 얼굴 (image_c101c9.png의 억울 감성) */
+.face {
+    position: absolute;
+    top: 25px;
+    left: 35px;
+    width: 70px;
+    height: 40px;
+    transition: transform 0.1s ease;
+}
+
+.eye {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: #111;
+    border-radius: 50%;
+    box-shadow: 1px 1px 0 rgba(255,255,255,0.8); /* 초롱초롱한 안구 광택 */
+}
+.eye.left { left: 12px; }
+.eye.right { right: 12px; }
+
+.mouth {
+    position: absolute;
+    width: 14px;
+    height: 8px;
+    border: 2.5px solid #111;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0; /* 시무룩한 'ㅅ'자 입 구조 반전 */
+    top: 20px;
+    left: 28px;
+    transform: rotate(180deg); /* 뒤집어서 억울한 표정 확정 */
+}
+
+/* 빈티지 인형 네임택 라벨 */
+.name-tag {
+    position: absolute;
+    background: #dfcdb4;
+    color: #5c4f43;
+    font-size: 0.55rem;
     font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 3px;
+    border: 1px dashed #aa9985;
+    bottom: -5px;
+    right: 5px;
+    letter-spacing: 0.5px;
+}
+.dark-mode .name-tag {
+    background: #4a423a;
+    color: #a89a8c;
+    border-color: #5c5349;
+}
+
+/* ==========================================================================
+   스톱모션(Stop-Motion) 저프레임 물리 모션 정의 (steps 제어)
+   ========================================================================== */
+.state-punching .pot-lid {
+    transform: translateY(-12px) rotate(5deg);
+}
+.state-punching .face {
+    transform: translateY(4px) scaleY(0.8);
+}
+
+/* 의도적인 저프레임 틸트 쉐이킹 */
+.state-wakeup { animation: stopmotion-alert 4s infinite steps(2); }
+.state-sleeping { animation: stopmotion-sleep 5s infinite steps(1); }
+
+@keyframes stopmotion-alert {
+    0%, 100% { transform: rotate(1deg) translateY(0); }
+    50% { transform: rotate(-1deg) translateY(2px); }
+}
+
+@keyframes stopmotion-sleep {
+    0%, 100% { transform: scaleY(0.96) rotate(-2deg); }
+    50% { transform: scaleY(0.93) rotate(-1deg); }
+}
+
+/* 하단 묵직한 수동 레버 버튼 */
+footer {
+    height: 120px;
+    display: flex;
+    align-items: center;
+}
+
+.button-shadow-base {
+    background: #2e1612;
+    border-radius: 50%;
+    padding: 2px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+#punch-button {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid #fceae6;
+    background: linear-gradient(135deg, #c94e38, #b03b27);
+    color: #fceae6;
+    font-size: 1rem;
+    font-weight: 900;
+    letter-spacing: 1px;
     cursor: pointer;
-    box-shadow: 0 6px 0 #a63f2e, 0 10px 20px rgba(0,0,0,0.15);
-    transition: all 0.1s ease;
+    box-shadow: inset 0 4px 4px rgba(255,255,255,0.3), 0 6px 0 #802314;
+    text-shadow: 0 -1px 1px rgba(0,0,0,0.4);
+    transition: transform 0.05s steps(1);
 }
 
 #punch-button:active {
-    transform: translateY(6px);
-    box-shadow: 0 0 0 #a63f2e, 0 4px 10px rgba(0,0,0,0.1);
+    transform: translateY(4px);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.4), 0 2px 0 #802314;
 }
