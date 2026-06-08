@@ -7,71 +7,74 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- 빈티지 필름 노이즈 오버레이 질감 -->
+    <div class="noise-overlay"></div>
+
     <div id="app" class="light-mode">
         
-        <!-- 상단 내러티브 영역 -->
+        <!-- 상단: 타이포그래피 내러티브 -->
         <header class="message-area">
-            <p id="detox-message">
-                <span class="brand-title">탄 냄비 출퇴근 기록기</span><br>
-                오늘 태울 것은 이 냄비 하나로 충분합니다.
-            </p>
+            <h1 class="brand-title">탄 냄비 출퇴근 기록기</h1>
+            <p id="detox-message">오늘 태울 것은 이 냄비 하나로 충분합니다. 화면을 닫고 진짜 내 하루를 시작하세요.</p>
         </header>
 
-        <!-- 중앙 메인 섹션 (타임기계 + 오지 인형) -->
+        <!-- 중앙: 아날로그 작업대 워크스페이스 -->
         <main class="workspace">
-            
-            <!-- 아날로그 타임카드 슬롯 -->
-            <div class="time-card-machine">
-                <div class="machine-slot"></div>
-                <div class="time-card">
-                    <div class="card-header">AUGIE TIME CARD</div>
-                    <div class="card-grid">
-                        <div class="grid-line"></div>
-                        <div class="grid-line"></div>
-                        <div class="grid-line"></div>
-                    </div>
-                    <div id="stamp-log"></div>
+            <div class="vintage-panel">
+                
+                <!-- 실제 철제 출퇴근 기록기 슬롯 모양 구현 -->
+                <div class="machine-head">
+                    <div class="slot-line"></div>
                 </div>
-            </div>
-            
-            <!-- CSS로 정밀 구현한 플러피 인형 오지(Augie) -->
-            <div class="augie-container">
-                <div id="augie-doll" class="state-wakeup">
-                    <!-- 냄비 귀/손잡이 -->
-                    <div class="pot-handle left"></div>
-                    <div class="pot-handle right"></div>
-                    <!-- 냄비 뚜껑 -->
-                    <div class="pot-lid">
-                        <div class="lid-knob"></div>
+
+                <!-- 타임 카드 메인 -->
+                <div class="time-card">
+                    <div class="card-watermark">AUGIE</div>
+                    <div class="card-inner">
+                        <div class="card-title">ATTENDANCE TIME CARD</div>
+                        <div class="grid-pattern"></div>
+                        <div id="stamp-log"></div>
                     </div>
-                    <!-- 복슬복슬 냄비 바디 -->
-                    <div class="pot-body">
-                        <!-- 탄 그을음 구역 -->
-                        <div class="burnt-zone">
-                            <!-- 시무룩한 눈과 입 -->
-                            <div class="face">
-                                <div class="eye left"></div>
-                                <div class="eye right"></div>
-                                <div class="mouth"></div>
+                </div>
+
+                <!-- 밤티 감성의 복슬복슬 오지 인형 (CSS 정밀 아트) -->
+                <div class="character-zone">
+                    <div id="augie-doll" class="state-wakeup">
+                        <div class="pot-handles">
+                            <span class="h-left"></span>
+                            <span class="h-right"></span>
+                        </div>
+                        <div class="pot-lid">
+                            <div class="lid-knob"></div>
+                        </div>
+                        <div class="pot-body">
+                            <div class="burnt-fluff">
+                                <div class="face-expression">
+                                    <div class="eyes">
+                                        <span class="e-left"></span>
+                                        <span class="e-right"></span>
+                                    </div>
+                                    <div class="sad-mouth"></div>
+                                </div>
                             </div>
                         </div>
+                        <div class="stitched-tag">AUGIE</div>
                     </div>
-                    <!-- 네임택 로고 -->
-                    <div class="name-tag">AUGIE</div>
                 </div>
+
             </div>
         </main>
 
-        <!-- 하단 조작 영역 -->
+        <!-- 하단: 레트로 프레스 버튼 -->
         <footer>
-            <div class="button-shadow-base">
+            <div class="button-housing">
                 <button id="punch-button" onclick="triggerPunch()">PUNCH</button>
             </div>
         </footer>
 
     </div>
 
-    <!-- 효과음 오디오 소스 -->
+    <!-- 고음질 오디오 소스 -->
     <audio id="snd-punch-in" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav"></audio>
     <audio id="snd-punch-out" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-84.wav"></audio>
 
